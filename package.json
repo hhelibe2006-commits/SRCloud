@@ -1,19 +1,36 @@
 {
-  "name": "untitled",
+  "name": "sr-cloud",
   "version": "1.0.0",
   "description": "",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "productName": "云崩铁"
+  },
+  "files": [
+    "main.js",
+    "package.json"
+  ],
+  "win": {
+    "target": "nsis"
+  },
+  "mac": {
+    "target": "dmg"
+  },
+  "linux": {
+    "target": "AppImage"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "electron": "^43.4.1"
   },
   "devDependencies": {
+    "electron": "^43.4.1",
     "electron-builder": "^26.15.3"
   }
 }
