@@ -1,22 +1,29 @@
-const { app, BrowserWindow, session, globalShortcut} = require('electron')
-
+const { app, session, globalShortcut} = require('electron')
+require('path');
+const FloatBall = require('./float-ball/FloatBall')
+const MainWindow = require('./MainWindow')
 // 主窗口
-let win = null
+let main_window = null
+let floatBall = null
 
 function createWindow () {
-    win = new BrowserWindow({
-        frame: true,
-        fullscreen: false,
-        webPreferences: {
-            nodeIntegration: true,
-            contextIsolation: false,
-            sandbox: false
-        }
-    });
-    win.loadURL('https://sr.mihoyo.com/cloud/#/')
+    main_window = new MainWindow();
+    main_window.loadURL('https://sr.mihoyo.com/cloud/#/')
+        .then(() => {
+            floatBall = new FloatBall({
+                onClick: () => {
+                    console.log('floatBall click')
+                }
+            })
+        })
         .catch(err => console.log(err));
-
-    win.removeMenu()
+    main_window.removeMenu()
+    app.on('window-all-closed', () => {
+        if (process.platform !== 'darwin') {
+            app.quit()
+        }
+        floatBall.destroy()
+    })
 }
 
 app.commandLine.appendSwitch('disable-features', 'PointerLockOptions')
@@ -27,8 +34,8 @@ app.whenReady().then(() => {
     });
 
     globalShortcut.register('Alt+Enter', () => {
-        if (win) {
-            win.setFullScreen(!win.isFullScreen())
+        if (main_window) {
+            main_window.setFullScreen(!main_window.isFullScreen())
         }
     })
 

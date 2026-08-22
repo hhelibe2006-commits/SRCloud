@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <title>float-ball</title>
+    <meta charset="UTF-8">
+    <style>
+        html, body{
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .ball {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            -webkit-app-region: drag;
+        }
+
+        .ball:active {
+            transform: scale(0.95);
+        }
+
+        .ball button{
+            -webkit-app-region: no-drag;
+        }
+    </style>
+</head>
+<body>
+    <div class="ball" id="ball">
+
+    </div>
+    <script>
+        const ball = document.getElementById('ball');
+        ball.addEventListener('click', () => {
+            window.floatBallAPI?.click();
+        })
+    </script>
+</body>
+</html>
