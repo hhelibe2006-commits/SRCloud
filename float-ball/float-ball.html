@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <title>float-ball</title>
+    <title>Float Ball</title>
     <meta charset="UTF-8">
     <style>
         html, body{
@@ -12,39 +12,143 @@
             background: transparent;
             overflow: hidden;
             user-select: none;
+            -webkit-app-region: no-drag;
+            font-family: 'Microsoft YaHei UI', sans-serif;
         }
 
-        .ball {
+        .float-ball-container {
+            position: relative;
             width: 100%;
             height: 100%;
+            cursor: default;
+            z-index: 999;
+        }
+        .float-ball-container:after {
+            cursor: grabbing;
+        }
+
+        .main-ball{
+            position: absolute;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            background: linear-gradient(135deg, #f4b34b 0%, #ffd480 100%);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            -webkit-app-region: drag;
-        }
-
-        .ball:active {
-            transform: scale(0.95);
-        }
-
-        .ball button{
             -webkit-app-region: no-drag;
+            transition: transform 0.2s ease;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+            color: #020407;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .main-ball:active{
+            transform: scale(0.9);
+        }
+
+        .menu{
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: rgba(24, 24, 32, 0.95);
+            border-radius: 12px;
+            padding: 8px 0;
+            min-width: 140px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+            display: none;
+            flex-direction: column;
+            -webkit-app-region: no-drag;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .menu.open {
+            display: flex;
+        }
+
+        .menu-item {
+            padding: 10px 20px;
+            color: #fff;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background 0.15s;
+            white-space: nowrap;
+            -webkit-app-region: no-drag;
+        }
+        .menu-item:hover {
+            background: rgba(255,255,255,0.08);
+        }
+        .menu-item .icon {
+            width: 20px;
+            height: 20px;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+        .menu-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin: 4px 0;
         }
     </style>
 </head>
 <body>
-    <div class="ball" id="ball">
-
+    <div class="float-ball-container" id="container">
+        <div class="main-ball" id="mainBall">⚙</div>
+        <div class="menu" id="menu">
+            <div class="menu-item" data-action="fullscreen">
+                全屏
+            </div>
+            <div class="menu-item" data-action="volume">
+                音量
+            </div>
+            <div class="menu-item" data-action="exit">
+                退出
+            </div>
+        </div>
     </div>
     <script>
-        const ball = document.getElementById('ball');
-        ball.addEventListener('click', () => {
-            window.floatBallAPI?.click();
-        })
+        const mainBall = document.getElementById('mainBall');
+        const menu = document.getElementById('menu');
+        let isOpen = false;
+
+        // 点击主球切换菜单
+        mainBall.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isOpen = !isOpen;
+            menu.classList.toggle('open', isOpen);
+        });
+
+        // 点击菜单项发送消息到主进程
+        document.querySelectorAll('.menu-item[data-action]').forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const action = item.dataset.action;
+                // 通过IPC发送消息
+                if (window.floatBallAPI && window.floatBallAPI.menuClick) {
+                    window.floatBallAPI.menuClick(action);
+                }
+                // 点击后自动关闭菜单
+                isOpen = false;
+                menu.classList.remove('open');
+            });
+        });
+
+        // 点击其他地方关闭菜单
+        document.addEventListener('click', () => {
+            if (isOpen) {
+                isOpen = false;
+                menu.classList.remove('open');
+            }
+        });
     </script>
 </body>
 </html>

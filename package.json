@@ -12,7 +12,11 @@
   },
   "files": [
     "main.js",
-    "package.json"
+    "package.json",
+    "MainWindow.js",
+    "float-ball/float-ball-preload.js",
+    "float-ball/float-ball.html",
+    "float-ball/FloatBall.js"
   ],
   "win": {
     "target": "nsis"

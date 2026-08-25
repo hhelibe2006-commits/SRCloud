@@ -1,5 +1,5 @@
 const {contextBridge, ipcRenderer } = require('electron');
 
-contextBridge.exposeInIsolatedWorld('floatBallAPI',{
-    click: ()=>ipcRenderer.send('float-ball-click')
+contextBridge.exposeInMainWorld('floatBallAPI',{
+    click: (action)=>ipcRenderer.send('float-ball-click', action)
 })
