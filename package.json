@@ -1,40 +1,22 @@
 {
   "name": "sr-cloud",
   "version": "1.0.0",
-  "description": "",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dist": "electron-builder"
-  },
-  "build": {
-    "productName": "云崩铁"
-  },
-  "files": [
-    "main.js",
-    "package.json",
-    "MainWindow.js",
-    "float-ball/float-ball-preload.js",
-    "float-ball/float-ball.html",
-    "float-ball/FloatBall.js"
-  ],
-  "win": {
-    "target": "nsis"
-  },
-  "mac": {
-    "target": "dmg"
-  },
-  "linux": {
-    "target": "AppImage"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
+    "start": "electron .",
+    "build": "electron-builder --publish never"
   },
   "devDependencies": {
-    "electron": "^43.4.1",
-    "electron-builder": "^26.15.3"
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.example.cloudgame",
+    "productName": "CloudGame",
+    "files": ["main.js", "MainWindow.js", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": ["nsis"] },
+    "mac": { "target": ["dmg"] },
+    "linux": { "target": ["AppImage"] }
   }
 }
