@@ -13,7 +13,7 @@
   "build": {
     "appId": "com.example.cloudgame",
     "productName": "CloudGame",
-    "files": ["main.js", "MainWindow.js", "package.json"],
+    "files": ["main.js", "MainWindow.js", "package.json", "float-ball/**/*"],
     "directories": { "output": "dist" },
     "win": { "target": ["nsis"] },
     "mac": { "target": ["dmg"] },
