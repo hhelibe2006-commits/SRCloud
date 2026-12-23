@@ -1,5 +1,4 @@
 const { BrowserWindow ,app, screen} = require('electron');
-const FloatBall = require('./float-ball/FloatBall');
 
 function getLargestDisplay(){
     const displays = screen.getAllDisplays();
@@ -10,7 +9,7 @@ function getLargestDisplay(){
     let maxSize = 0
     let largest = null
     for (const display of displays){
-        const size = display.size.height*display.size.width;
+        const size = display.size.height * display.size.width;
         if (size > maxSize){
             maxSize = size
             largest = display
